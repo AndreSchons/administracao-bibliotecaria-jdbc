@@ -50,6 +50,7 @@ public class MenuPrincipal {
 			System.out.println("4 - Deletar Cliente");
 			System.out.println("5 - Livros Emprestados");
 			System.out.println("6 - Emprestar Livro");
+			System.out.println("7 - Devolver Livro");
 			System.out.println("0 - Sair");
 			option = sc.nextInt();
 			sc.nextLine();
@@ -70,6 +71,8 @@ public class MenuPrincipal {
 			case 5: controller.listarEmprestados();
 				break;
 			case 6: controller.emprestarLivro();
+				break;
+			case 7: controller.devolverLivro();
 				break;
 			case 0:
 				System.out.println("Voltando....");
@@ -103,7 +106,7 @@ public class MenuPrincipal {
 			case 3:
 				controller.deletar();
 				break;
-			case 4:
+			case 0:
 				System.out.println("Voltando....");
 				break;
 			default:

@@ -86,15 +86,32 @@ public class ClienteDAO {
 	}
 
 	public void emprestarLivro(Pessoa cliente, Livro livro) {
-		String sql = "update livro set cliente_id = ? where id = ?";
+		String sql = "update livro set cliente_id = ?, disponivel = ? where id = ?";
 		try {
 			Connection conexao = Conexao.getConexao();
 			PreparedStatement stmt = conexao.prepareStatement(sql);
-			stmt.setInt(1, cliente.getId());
-			stmt.setInt(2, livro.getId());
-			stmt.executeUpdate();
-
+			if(verificarDisponibilidade(livro)) {
+				stmt.setInt(1, cliente.getId());
+				stmt.setBoolean(2, false);
+				stmt.setInt(3, livro.getId());
+				stmt.executeUpdate();				
+			} else {
+				System.out.println("Livro ja emprestado!");
+			}
 		} catch (SQLException e) {
+			throw new RuntimeException(e);
+		} 
+	}
+	
+	public void devolverLivro(Pessoa cliente, Livro livro) {
+		String sql = "update livro set cliente_id = null, disponivel = true where id = ?";
+		try {
+			Connection conexao = Conexao.getConexao();
+			PreparedStatement stmt = conexao.prepareStatement(sql);
+			stmt.setInt(1, livro.getId());
+			stmt.executeUpdate();
+			livro.setDipsonivel(true);
+		}catch (SQLException e) {
 			throw new RuntimeException(e);
 		}
 	}
@@ -147,6 +164,23 @@ public class ClienteDAO {
 		} catch (SQLException e) {
 			throw new RuntimeException(e);			
 		}
+	}
 	
+	public boolean verificarDisponibilidade(Livro livro) {
+		 String sql = "select disponivel from livro where id = ?";
+		 try {			 
+			 Connection conexao = Conexao.getConexao();
+			 PreparedStatement stmt = conexao.prepareStatement(sql);
+			 stmt.setInt(1, livro.getId());
+			 ResultSet result = stmt.executeQuery();
+			 
+			 if(result.next() && result.getBoolean(1)) {
+				 return true;
+			 } else {
+				 return false;
+			 }	
+		 }catch (SQLException e) {
+			 throw new RuntimeException(e);
+		}
 	}
 }

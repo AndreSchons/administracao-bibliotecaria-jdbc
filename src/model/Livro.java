@@ -11,6 +11,8 @@ public class Livro {
 	private int idade_recomendada;
 
 	private Pessoa pessoa;
+	
+	private boolean dipsonivel;
 
 	public Livro(String nome, String autor, int idade_recomendada) {
 		this.nome = nome;
@@ -60,6 +62,16 @@ public class Livro {
 
 	public void setIdade_recomendada(int idade_recomendada) {
 		this.idade_recomendada = idade_recomendada;
+	}
+	
+	
+
+	public boolean isDipsonivel() {
+		return dipsonivel;
+	}
+
+	public void setDipsonivel(boolean dipsonivel) {
+		this.dipsonivel = dipsonivel;
 	}
 
 	public String toString() {

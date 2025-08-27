@@ -59,6 +59,24 @@ public class ClienteController {
 		dao.emprestarLivro(p, l);
 	}
 	
+	public void devolverLivro() {
+		System.out.println("Digite o id da pessoa: ");
+		int id = sc.nextInt();
+		sc.nextLine();
+		Pessoa p = dao.buscarPorId(id);
+		System.out.println("Digite sua senha: ");
+		String senha = sc.nextLine();
+		if (senha.equalsIgnoreCase(p.getSenha())) {
+			System.out.println("Digite o id do livro que voce deseja devolver: ");
+			int idLivro = sc.nextInt();
+			Livro l = livroDao.buscarPorId(idLivro);
+			dao.devolverLivro(p, l);
+		} else {
+			System.out.println(p.getSenha());
+			System.out.println("Senha incorreta, tente novamente!");
+		}
+	}
+	
 	public void listarEmprestados() {
 		System.out.println("Digite o ID do cliente: ");
 		int id = sc.nextInt();
